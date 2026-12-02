@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>بەڕێوەبردنی ئەجێندا · دیوەخان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm control desk for the person running the debate.
+   IDEA: the backstage twin of the agenda booklet: same paper, same navy, big thumb-sized controls.
+   PICTURE: the live countdown and the stage list, exactly what the hall sees.
+   COLOUR and TYPE: Diwaxan yellow paper, navy panels, electric-blue accents; same Arabic sans as the book.
+   LAYOUT: one column for a phone held in one hand; the countdown first, then controls, then stages. */
+:root{color-scheme:light;--y:#FFC61A;--n:#142347;--neon:#5FA5FF;--navg:linear-gradient(118deg,#0D1A41 0%,#142347 42%,#1C3A90 100%)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{font-family:"Noto Sans Arabic",Tahoma,sans-serif;color:var(--n);min-height:100dvh;background:url(assets/paper.jpg) center/cover fixed,var(--y)}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--neon);outline-offset:3px}
+.wrap{max-width:560px;margin:0 auto;padding:22px 16px 40px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.h{line-height:1.05}.h span{display:block;font-weight:400;font-size:20px}
+.h b{display:block;font-weight:900;font-size:clamp(38px,11vw,54px);background:linear-gradient(100deg,#2747B0,#142347 60%,#0E1B44);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:13px;font-weight:700;background:var(--n);color:var(--y);border-radius:14px;padding:4px 12px 6px;white-space:nowrap}
+.back{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;font-weight:600;color:var(--n);text-decoration:none;min-height:40px}
+.back svg,.ico{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.card{margin-top:14px;padding:18px;border-radius:24px;background:var(--navg);color:#fff;box-shadow:0 0 0 1.5px rgba(110,170,255,.45),0 0 20px rgba(70,140,255,.25),0 12px 28px rgba(10,20,60,.22)}
+.glass{margin-top:14px;padding:14px;border-radius:22px;background:linear-gradient(180deg,rgba(255,252,240,.7),rgba(255,243,210,.42));border:1.5px solid rgba(255,255,255,.92);box-shadow:inset 0 1px 0 #fff,0 8px 20px rgba(130,85,0,.12)}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
+.pin{display:flex;gap:8px}
+.pin input{flex:1;min-height:50px;border-radius:16px;border:1.5px solid rgba(110,170,255,.55);background:rgba(255,255,255,.08);color:#fff;font-size:22px;letter-spacing:6px;text-align:center;direction:ltr}
+.btn{min-height:50px;padding:0 18px;border-radius:16px;font-weight:800;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.yb{background:var(--y);color:var(--n);box-shadow:0 0 16px rgba(255,198,26,.35)}
+.gb{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(110,170,255,.4)}
+.err{min-height:20px;margin-top:8px;font-size:13.5px;color:#FFD36B}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px 5px;border-radius:12px;background:rgba(255,255,255,.1);color:#c9d3f5}
+.live i{width:8px;height:8px;border-radius:50%;background:#8a93ad}
+.live.on{color:#fff}.live.on i{background:#39E28A;box-shadow:0 0 8px #39E28A}
+.stat{flex:1;font-size:15px;font-weight:700}
+.clock{font-weight:900;font-size:clamp(56px,17vw,84px);color:var(--y);line-height:1;margin-top:10px;direction:ltr;unicode-bidi:isolate;text-align:right}
+.lbl{font-size:13px;color:#c9d3f5;margin-top:4px}
+.pbar{margin-top:14px;height:7px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;margin-left:auto;background:linear-gradient(270deg,#5FA5FF,var(--y));transition:width .8s linear}
+.main{width:100%;margin-top:16px;min-height:62px;font-size:19px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.grid .btn{width:100%}
+.msg{min-height:20px;margin-top:10px;font-size:13px;color:#c9d3f5}
+.st{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;text-align:right;padding:10px 12px;border-radius:16px;min-height:54px;transition:background .4s,color .4s}
+.st+.st{margin-top:6px}
+.st .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:16px;background:var(--n);color:var(--y)}
+.st .n svg{width:20px;height:20px;fill:none;stroke:var(--n);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.st.brk .n{background:#FFE07A}
+.st b{font-weight:800;font-size:15.5px;display:block}.st small{font-size:12.5px;opacity:.75}
+.st .go{font-size:12.5px;font-weight:700;opacity:.7;white-space:nowrap}
+.st:hover{background:rgba(255,255,255,.5)}
+.st.now{background:var(--navg);color:#fff;box-shadow:0 0 14px rgba(70,140,255,.3)}.st.now .n{background:var(--y);color:var(--n)}
+.st.done{opacity:.5}
+.sec{font-weight:800;font-size:16px;margin:4px 4px 10px}
+.danger{margin-top:14px;width:100%;min-height:46px;border-radius:14px;font-weight:700;font-size:14px;color:#8B1E1E;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1.5px rgba(139,30,30,.35)}
+.danger.arm{background:#8B1E1E;color:#fff}
+.out{display:block;margin:16px auto 0;font-size:13px;font-weight:600;opacity:.7;min-height:40px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><h1 class="h"><span>بەڕێوەبردنی</span><b>ئەجێندا</b></h1><span class="role">تەنها بۆ بەڕێوەبەر</span></div>
+ <a class="back" href="./#agenda"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>گەڕانەوە بۆ ئەجێندا</a>
+
+ <section class="card" id="login">
+  <form id="lf">
+   <label for="pin">کۆدی بەڕێوەبەر بنووسە</label>
+   <div class="pin"><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" required><button class="btn yb" type="submit">چوونەژوورەوە</button></div>
+   <p class="err" id="lerr" role="alert"></p>
+  </form>
+ </section>
+
+ <div id="panel" hidden>
+  <section class="card" aria-live="polite">
+   <div class="row"><span class="live" id="live"><i></i><span id="liveT">پەیوەندی نییە</span></span><span class="stat" id="stat">ئامادەیە بۆ دەستپێکردن</span></div>
+   <div class="clock" id="clock">١٠:٠٠</div>
+   <div class="lbl" id="lbl">ماوەی قۆناغی یەکەم</div>
+   <div class="pbar"><i id="pfill"></i></div>
+   <button class="btn yb main" id="go"></button>
+   <div class="grid">
+    <button class="btn gb" id="prev"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12L18 6v12z" transform="matrix(-1 0 0 1 24 0)"/></svg>قۆناغی پێشوو</button>
+    <button class="btn gb" id="next">قۆناغی دواتر<svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12L18 6v12z"/></svg></button>
+    <button class="btn gb" id="minus">− ٥ خولەک</button>
+    <button class="btn gb" id="plus">+ ٥ خولەک</button>
+   </div>
+   <p class="msg" id="msg"></p>
+  </section>
+  <section class="glass">
+   <h2 class="sec">قۆناغەکان <span style="font-weight:500;font-size:13px;opacity:.7">دەست لە قۆناغێک بدە بۆ چوونە سەری</span></h2>
+   <div id="stages"></div>
+   <button class="danger" id="reset">سەرلەنوێ دەستپێکردنەوە</button>
+  </section>
+  <button class="out" id="logout">چوونەدەرەوە</button>
+ </div>
+</div>
+<script>
+{
+const FB='https://diwaxan-agenda-default-rtdb.europe-west1.firebasedatabase.app';
+const K=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const $=id=>document.getElementById(id);
+const cup='<svg viewBox="0 0 40 40"><path d="M12 7h16M13 7c0 5 4 7 4 11s-4 6-4 11h14c0-5-4-7-4-11s4-6 4-11"/><path d="M15 24h10"/><ellipse cx="20" cy="31" rx="13" ry="3"/></svg>';
+const A=[["١","دەنگدانی سەرەتا"],["٢","دیبەیتی تیۆری"],[cup,"پشوودان","brk"],["٣","زەرفی داخراو"],["٤","دابەشبوونە گەورەکە"],["٥","گۆڕەپانەکە"],["٦","قۆناغی پرسیاری خێرا"],["٧","گۆڕانی بیرکردنەوە"]];
+const DEF=[10,30,15,20,15,30,10,10],MIN=60000;
+const fresh=()=>({st:'idle',base:0,at:0,d:DEF.slice()});
+const cum=d=>{const c=[0];d.forEach(x=>c.push(c[c.length-1]+x*MIN));return c};
+const elapsed=s=>s.st==='run'?s.base+(Date.now()-s.at):s.base;
+const mmss=ms=>{ms=Math.max(0,ms);const t=Math.ceil(ms/1000),m=Math.floor(t/60),x=t%60;return K(m+':'+String(x).padStart(2,'0'))};
+let S=null,conn=false,KEY=null,busy=false;
+try{KEY=localStorage.getItem('dwx-admin')}catch(e){}
+const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function put(s,key=KEY){
+ const r=await fetch(FB+'/live.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({k:key,s})});
+ if(!r.ok)throw new Error(r.status);S=s;render();
+}
+function cur(){const s=S&&Array.isArray(S.d)?S:fresh();return {st:s.st,base:+s.base||0,at:+s.at||0,d:s.d.map(Number)}}
+function stageOf(s){const c=cum(s.d),E=elapsed(s);for(let i=0;i<s.d.length;i++)if(E<c[i+1])return i;return s.d.length}
+async function act(fn,note){
+ if(busy)return;busy=true;$('msg').textContent='';
+ try{const s=cur();fn(s);s.u=Date.now();await put(s);if(note)$('msg').textContent=note}
+ catch(e){$('msg').textContent=e.message==='401'?'کۆدەکە هەڵەیە، دووبارە بچۆ ژوورەوە':'نەنێردرا، هێڵی ئینتەرنێت بپشکنە و دووبارە هەوڵ بدەرەوە'}
+ busy=false;
+}
+$('go').onclick=()=>act(s=>{const T=cum(s.d).at(-1);
+ if(s.st==='run'){s.base=elapsed(s);s.st='pause'}
+ else{if(s.base>=T)s.base=0;s.st='run';s.at=Date.now()}});
+$('next').onclick=()=>act(s=>{const c=cum(s.d),i=stageOf(s);s.base=c[Math.min(i+1,s.d.length)];s.at=Date.now();if(s.st==='idle')s.st='pause'});
+$('prev').onclick=()=>act(s=>{const c=cum(s.d),E=elapsed(s);let i=Math.min(stageOf(s),s.d.length-1);if(E-c[i]<20000&&i>0)i--;s.base=c[i];s.at=Date.now();if(s.st==='idle')s.st='pause'});
+$('plus').onclick=()=>act(s=>{const i=Math.min(stageOf(s),s.d.length-1);s.base=elapsed(s);s.at=Date.now();s.d[i]+=5},'٥ خولەک زیادکرا');
+$('minus').onclick=()=>act(s=>{const i=Math.min(stageOf(s),s.d.length-1);s.base=elapsed(s);s.at=Date.now();s.d[i]=Math.max(1,s.d[i]-5)},'٥ خولەک کەمکرایەوە');
+$('stages').onclick=e=>{const b=e.target.closest('.st');if(!b)return;const i=+b.dataset.i;act(s=>{s.base=cum(s.d)[i];s.at=Date.now();if(s.st==='idle')s.st='pause'})};
+let armT=0;$('reset').onclick=()=>{const b=$('reset');
+ if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='دڵنیایت؟ دووبارە دەست بدەرەوە';clearTimeout(armT);armT=setTimeout(()=>{b.classList.remove('arm');b.textContent='سەرلەنوێ دەستپێکردنەوە'},4000);return}
+ clearTimeout(armT);b.classList.remove('arm');b.textContent='سەرلەنوێ دەستپێکردنەوە';act(s=>Object.assign(s,fresh()),'هەموو شتێک گەڕایەوە بۆ سەرەتا')};
+$('logout').onclick=()=>{KEY=null;try{localStorage.removeItem('dwx-admin')}catch(e){}show()};
+$('stages').innerHTML=A.map((a,i)=>`<button class="st ${a[2]||''}" data-i="${i}"><span class="n">${a[0]}</span><span><b>${a[1]}</b><small></small></span><span class="go">بڕۆ سەری</span></button>`).join('');
+const stEls=[...$('stages').children];
+function render(){
+ const s=cur(),c=cum(s.d),T=c.at(-1),E=elapsed(s),i=stageOf(s),done=s.st!=='idle'&&E>=T;
+ $('live').classList.toggle('on',conn);$('liveT').textContent=conn?'ڕاستەوخۆ':'پەیوەندی نییە';
+ $('go').innerHTML=s.st==='run'?PAUSE+'وەستاندن':PLAY+(done?'دووبارە دەستپێکردن':s.st==='pause'?'بەردەوامبوون':'دەستپێکردنی دیبەیت');
+ if(done){$('stat').textContent='دیبەیتەکە کۆتایی هات';$('clock').textContent='✓';$('lbl').textContent='هەموو قۆناغەکان تەواو بوون';$('pfill').style.width='100%'}
+ else{$('stat').textContent=(s.st==='idle'?'ئامادەیە: ':s.st==='pause'?'وەستێنراوە: ':'ئێستا: ')+A[i][1];
+  $('clock').textContent=mmss(c[i+1]-E);$('lbl').textContent=s.st==='idle'?'ماوەی قۆناغی یەکەم':'ماوە بۆ کۆتایی ئەم قۆناغە';$('pfill').style.width=(100*E/T).toFixed(2)+'%'}
+ stEls.forEach((el,k)=>{el.classList.toggle('now',k===i&&!done&&s.st!=='idle');el.classList.toggle('done',k<i||done);el.querySelector('small').textContent=K(s.d[k])+' خولەک'});
+}
+function apply(path,data){if(path==='/'){S=data;return}S=S||{};const k=path.split('/').filter(Boolean);let o=S;for(let i=0;i<k.length-1;i++){o[k[i]]=o[k[i]]||{};o=o[k[i]]}if(data===null)delete o[k.at(-1)];else o[k.at(-1)]=data}
+function show(){$('login').hidden=!!KEY;$('panel').hidden=!KEY;render()}
+$('lf').onsubmit=async e=>{e.preventDefault();const p=$('pin').value.trim();if(!p)return;$('lerr').textContent='...';
+ try{const key=await sha('diwaxan-admin:'+p);const s=cur();await put(s,key);KEY=key;try{localStorage.setItem('dwx-admin',key)}catch(x){}$('pin').value='';$('lerr').textContent='';show()}
+ catch(x){$('lerr').textContent=x.message==='401'?'کۆدەکە هەڵەیە':'پەیوەندی نییە، ئینتەرنێت بپشکنە'}};
+if(FB.startsWith('https://')){const es=new EventSource(FB+'/live/s.json');
+ es.addEventListener('put',e=>{const m=JSON.parse(e.data);apply(m.path,m.data);conn=true;render()});
+ es.addEventListener('patch',e=>{const m=JSON.parse(e.data);for(const k in m.data)apply((m.path==='/'?'':m.path)+'/'+k,m.data[k]);conn=true;render()});
+ es.onopen=()=>{conn=true;render()};es.onerror=()=>{conn=false;render()}}
+show();setInterval(render,1000);
+}
+</script>
+</body>
+</html>

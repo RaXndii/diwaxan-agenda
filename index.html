@@ -68,18 +68,19 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .h b{display:block;font-weight:900;font-size:clamp(46px,13vw,84px);background:linear-gradient(100deg,#2747B0,#142347 60%,#0E1B44);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* ---------- agenda ---------- */
-.ctl{margin:14px 0 14px;padding:12px;border-radius:22px;background:var(--navg);color:#fff;box-shadow:0 0 0 1.5px rgba(110,170,255,.45),0 0 18px rgba(70,140,255,.22)}
+.ctl{margin:14px 0;padding:14px 14px 16px;border-radius:22px;background:var(--navg);color:#fff;box-shadow:0 0 0 1.5px rgba(110,170,255,.45),0 0 18px rgba(70,140,255,.22)}
 .ctl .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.clock{font-weight:900;font-size:clamp(34px,9vw,52px);color:var(--y);line-height:1;letter-spacing:.5px;min-width:3.2ch}
-.stat{flex:1;font-size:14px;line-height:1.4;color:#dfe6ff}
-.btns{display:flex;gap:8px;margin-top:10px}
-.bt{min-height:44px;padding:0 16px;border-radius:22px;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
-.bt svg{width:16px;height:16px;fill:currentColor}
-.go{background:var(--y);color:var(--n);flex:1;justify-content:center;box-shadow:0 0 16px rgba(255,198,26,.35)}
-.rs{background:rgba(255,255,255,.1);color:#fff}
-.mode{display:flex;margin-top:10px;background:rgba(0,0,0,.22);border-radius:22px;padding:3px}
-.mode button{flex:1;min-height:38px;border-radius:19px;font-size:13.5px;font-weight:600;color:#c9d3f5}
-.mode button[aria-pressed=true]{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1px rgba(110,170,255,.5)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px 5px;border-radius:12px;background:rgba(255,255,255,.1);color:#c9d3f5}
+.live i{width:8px;height:8px;border-radius:50%;background:#8a93ad}
+.live.on{color:#fff}.live.on i{background:#39E28A;box-shadow:0 0 8px #39E28A;animation:blink 1.6s ease-in-out infinite}
+.stat{flex:1;font-size:14px;font-weight:600;line-height:1.4;color:#eef2ff}
+.row2{display:flex;align-items:flex-end;gap:12px;margin-top:8px}
+.clock{font-weight:900;font-size:clamp(40px,11vw,60px);color:var(--y);line-height:1;letter-spacing:.5px;direction:ltr;unicode-bidi:isolate}
+.lbl{font-size:12.5px;color:#c9d3f5;padding-bottom:6px}
+.pbar{margin-top:12px;height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(270deg,#5FA5FF,var(--y));border-radius:3px;margin-right:0;margin-left:auto;transition:width .8s linear}
+.adm{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:12.5px;font-weight:600;color:var(--n);opacity:.65;text-decoration:none;min-height:36px}
+.adm svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .list{display:flex;flex-direction:column;gap:9px}
 .c{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 12px;border-radius:20px;background:var(--glass);border:1.5px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(130,85,0,.11);transition:background .6s,color .6s,opacity .6s,transform .6s,box-shadow .6s}
 .c .n{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:22px;color:var(--y);background:radial-gradient(circle at 34% 28%,#2C52BE,#142347 66%);box-shadow:0 0 0 2px rgba(120,175,255,.3);position:relative}
@@ -147,10 +148,67 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .swipe{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;opacity:.8}
 .swipe svg{width:18px;height:18px;fill:none;stroke:var(--n);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateX(-6px)}}
+.gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(29,53,119,.92),rgba(8,17,42,.96));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .5s,visibility .5s}
+.gate.off{opacity:0;visibility:hidden}
+.gbox{width:min(420px,100%);padding:26px 22px 22px;border-radius:28px;text-align:center;background:url(assets/paper.jpg) center/cover,var(--y);box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 1.5px rgba(255,255,255,.4)}
+.gbox .lg{height:30px;margin:0 auto 14px;display:block}
+.gbox h2{font-weight:900;font-size:26px;line-height:1.3}.gbox p{font-size:14.5px;font-weight:500;opacity:.8;margin-top:4px}
+.gch{display:grid;gap:10px;margin-top:20px}
+.gb1,.gb2{min-height:58px;border-radius:18px;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px}
+.gb1{background:var(--navg);color:var(--y);box-shadow:0 0 0 1.5px rgba(110,170,255,.5),0 0 18px rgba(70,140,255,.3)}
+.gb2{background:rgba(255,255,255,.7);color:var(--n);box-shadow:inset 0 0 0 1.5px rgba(20,35,71,.25)}
+.gb1 svg,.gb2 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gpin{display:none;margin-top:14px;text-align:right}.gpin.on{display:block}
+.gpin label{font-weight:700;font-size:14px}
+.gpin div{display:flex;gap:8px;margin-top:6px}
+.gpin input{flex:1;min-height:50px;border-radius:14px;border:1.5px solid rgba(20,35,71,.3);background:#fff;font:inherit;font-size:22px;letter-spacing:8px;text-align:center;direction:ltr;color:var(--n)}
+.gpin button{min-height:50px;padding:0 18px;border-radius:14px;background:var(--n);color:var(--y);font-weight:800}
+.gerr{min-height:18px;margin-top:6px;font-size:13px;color:#8B1E1E;font-weight:600}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gh">
+ <div class="gbox">
+  <img class="lg" src="assets/logo-diwaxan.png" alt="Diwaxan">
+  <h2 id="gh">بەخێربێیت</h2><p>تکایە بڵێ تۆ کێیت؟</p>
+  <div class="gch">
+   <button class="gb1" id="asGuest"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>میوان</button>
+   <button class="gb2" id="asAdmin"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>بەڕێوەبەر</button>
+  </div>
+  <form class="gpin" id="gpin">
+   <label for="gp">کۆدی بەڕێوەبەر</label>
+   <div><input id="gp" type="password" inputmode="numeric" autocomplete="current-password" required><button type="submit">چوونەژوورەوە</button></div>
+   <p class="gerr" id="gerr" role="alert"></p>
+  </form>
+ </div>
+</div>
+<script>
+{
+const g=document.getElementById('gate');
+let seen=false;try{seen=sessionStorage.getItem('dwx-role')==='guest'}catch(e){}
+const enter=()=>{g.classList.add('off');try{sessionStorage.setItem('dwx-role','guest')}catch(e){}
+ const c=document.getElementById('comp');if(c){c.classList.remove('play');void c.offsetWidth;c.classList.add('play')}};
+if(seen||location.hash==='#agenda')g.classList.add('off');
+document.getElementById('asGuest').onclick=enter;
+document.getElementById('asAdmin').onclick=()=>{document.getElementById('gpin').classList.add('on');document.getElementById('gp').focus()};
+document.getElementById('gpin').onsubmit=async e=>{e.preventDefault();const er=document.getElementById('gerr');er.textContent='...';
+ const p=document.getElementById('gp').value.trim();
+ try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('diwaxan-admin:'+p));
+  const key=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+  const FB='https://diwaxan-agenda-default-rtdb.europe-west1.firebasedatabase.app';
+  // check the code against the server: reading back the current state and writing it unchanged
+  const cur=await fetch(FB+'/live/s.json').then(r=>r.json()).catch(()=>null);
+  const s=cur&&Array.isArray(cur.d)?cur:{st:'idle',base:0,at:0,d:[10,30,15,20,15,30,10,10]};
+  const r=await fetch(FB+'/live.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({k:key,s})});
+  if(r.status===401){er.textContent='کۆدەکە هەڵەیە';return}
+  if(!r.ok)throw 0;
+  try{localStorage.setItem('dwx-admin',key)}catch(x){}
+  location.href='admin.html';
+ }catch(x){er.textContent='پەیوەندی نییە، ئینتەرنێت بپشکنە'}};
+}
+</script>
+
 <main class="book" id="book" aria-label="ئەجێندای دیبەیتی دیوەخان">
 
 <section class="slide" aria-label="بەرگ"><div class="sheet" id="coverSheet"><div class="comp" id="comp">
@@ -184,12 +242,13 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 
 <section class="slide" aria-label="ئەجێندا"><div class="sheet"><div class="scroll" id="agScroll">
  <h1 class="h"><span>ئەجێندای</span><b>دیبەیت</b></h1>
- <div class="ctl">
-  <div class="row"><div class="clock" id="clock">٢:٠٠</div><div class="stat" id="stat">دوگمەی دەستپێکردن دابگرە بۆ بینینی ڕەوتی دیبەیتەکە</div></div>
-  <div class="btns"><button class="bt go" id="go"></button><button class="bt rs" id="rs"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>سەرلەنوێ</button></div>
-  <div class="mode" role="group" aria-label="شێوازی کات"><button id="mDemo" aria-pressed="true">پیشاندانی خێرا</button><button id="mLive" aria-pressed="false">کاتی ڕاستەقینە</button></div>
+ <div class="ctl" aria-live="polite">
+  <div class="row"><span class="live" id="live"><i></i><span id="liveT">خشتەی پلان</span></span><span class="stat" id="stat">دیبەیتەکە هێشتا دەستی پێنەکردووە</span></div>
+  <div class="row2"><div class="clock" id="clock">٢:٠٠</div><div class="lbl" id="lbl">کاتی دەستپێکردن</div></div>
+  <div class="pbar"><i id="pfill"></i></div>
  </div>
  <div class="list" id="list"></div>
+ <a class="adm" href="admin.html"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>بەڕێوەبردن (تەنها بۆ بەڕێوەبەر)</a>
  <div class="foot"><img class="a" src="assets/logo-diwaxan.png" alt="Diwaxan"><i></i><img class="b" src="assets/logo-ranew.png" alt="Ranew Foundation"></div>
 </div></div></section>
 
@@ -239,6 +298,7 @@ const setCur=i=>{if(i===cur)return;cur=i;slides.forEach((s,k)=>s.classList.toggl
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.6)setCur(slides.indexOf(e.target))},{root:book,threshold:[.6]});
 slides.forEach(s=>io.observe(s));
 setCur(0);
+if(location.hash==='#agenda')requestAnimationFrame(()=>{book.scrollLeft=slides[1].offsetLeft-book.offsetLeft;setCur(1)});
 
 /* cover: scale fixed composition, prepare stroke drawing */
 const comp=document.getElementById('comp'),cs=document.getElementById('coverSheet');
@@ -252,45 +312,53 @@ const fitText=()=>{const t=document.querySelector('.ttl'),q=document.querySelect
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fitText);
 const st=document.querySelector('#D .stroke');try{const L=st.getTotalLength();st.style.strokeDasharray=L;st.style.strokeDashoffset=L}catch(e){}
 
-/* agenda */
+/* agenda: one shared timeline. state s = {st:'idle'|'run'|'pause', base:ms elapsed at anchor, at:epoch ms anchor, d:[minutes per stage]} */
 const cup='<svg viewBox="0 0 40 40"><path d="M12 7h16M13 7c0 5 4 7 4 11s-4 6-4 11h14c0-5-4-7-4-11s4-6 4-11"/><path d="M15 24h10"/><ellipse cx="20" cy="31" rx="13" ry="3"/></svg>';
-const A=[["١",0,10,"دەنگدانی سەرەتا","دەنگدانی نهێنی"],["٢",10,30,"دیبەیتی تیۆری","گرووپی ٦ بۆ ٧ کەسی"],[cup,40,15,"پشوودان","عەسرەچا","brk"],
- ["٣",55,20,"زەرفی داخراو","سیناریۆی ڕاستەقینە"],["٤",75,15,"دابەشبوونە گەورەکە","هاوڕام بەرامبەر هاوڕا نیم"],["٥",90,30,"گۆڕەپانەکە","دیبەیتی ٣ بەرامبەر ٣"],
- ["٦",120,10,"قۆناغی پرسیاری خێرا","٣٠ چرکە بۆ هەر کەسێک"],["٧",130,10,"گۆڕانی بیرکردنەوە","دەنگدانی کۆتایی"]];
-const TOTAL=140;
-const hm=m=>{const t=120+Math.floor(m),h=Math.floor(t/60),mm=t%60;return K(h+':'+String(mm).padStart(2,'0'))};
+const A=[["١","دەنگدانی سەرەتا","دەنگدانی نهێنی"],["٢","دیبەیتی تیۆری","گرووپی ٦ بۆ ٧ کەسی"],[cup,"پشوودان","عەسرەچا","brk"],
+ ["٣","زەرفی داخراو","سیناریۆی ڕاستەقینە"],["٤","دابەشبوونە گەورەکە","هاوڕام بەرامبەر هاوڕا نیم"],["٥","گۆڕەپانەکە","دیبەیتی ٣ بەرامبەر ٣"],
+ ["٦","قۆناغی پرسیاری خێرا","٣٠ چرکە بۆ هەر کەسێک"],["٧","گۆڕانی بیرکردنەوە","دەنگدانی کۆتایی"]];
+const DEF=[10,30,15,20,15,30,10,10], MIN=60000;
+const START=Date.UTC(2026,11,5,11,0,0); // Sat 5 Dec 2026, 2:00 pm Erbil (UTC+3)
+const FB='https://diwaxan-agenda-default-rtdb.europe-west1.firebasedatabase.app';
 const list=document.getElementById('list');
-list.innerHTML=A.map((a,i)=>`<div class="c ${a[5]||''}" id="c${i}"><div class="n">${a[0]}</div><div><h3>${a[3]}<span class="tag">ئێستا</span></h3><p>${a[4]}</p><div class="left"></div></div><div class="t">${i===7?K('٤:١٠')+' تا کۆتایی':hm(a[1])+' تا '+hm(a[1]+a[2])}</div><div class="bar2"></div></div>`).join('');
+list.innerHTML=A.map((a,i)=>`<div class="c ${a[3]||''}" id="c${i}"><div class="n">${a[0]}</div><div><h3>${a[1]}<span class="tag">ئێستا</span></h3><p>${a[2]}</p><div class="left"></div></div><div class="t"></div><div class="bar2"></div></div>`).join('');
 const cards=A.map((a,i)=>document.getElementById('c'+i));
-const clock=document.getElementById('clock'),stat=document.getElementById('stat'),goB=document.getElementById('go'),agS=document.getElementById('agScroll');
-const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
-let mode='demo',run=false,m=0,last=0,shown=-2;
-const MPS=2; // demo: event minutes per real second
-const START=Date.UTC(2026,11,5,11,0,0); // 2:00 pm Erbil (UTC+3)
-function render(){
- let idx=-1;
- if(m>=0&&m<TOTAL)idx=A.findIndex(a=>m>=a[1]&&m<a[1]+a[2]);
- cards.forEach((c,i)=>{const a=A[i];c.classList.toggle('now',i===idx);c.classList.toggle('done',m>=a[1]+a[2]&&i!==idx&&m>0);
-  if(i===idx){const p=(m-a[1])/a[2];c.querySelector('.bar2').style.transform=`scaleX(${p})`;
-   const r=Math.ceil(a[1]+a[2]-m);c.querySelector('.left').textContent=K(r)+' خولەک ماوە'}});
- clock.textContent=hm(Math.max(0,Math.min(m,TOTAL)));
- if(mode==='live'&&m<0){const d=Math.ceil(-m/1440);stat.textContent='دیبەیتەکە شەممە ٢٠٢٦/١٢/٥ کاتژمێر ٢:٠٠ دەست پێدەکات'+(d>0?' ، '+K(d)+' ڕۆژی ماوە':'')}
- else if(m>=TOTAL)stat.textContent='دیبەیتەکە کۆتایی هات';
- else if(idx>=0)stat.textContent='ئێستا: '+A[idx][3];
- else stat.textContent='دوگمەی دەستپێکردن دابگرە بۆ بینینی ڕەوتی دیبەیتەکە';
- if(idx!==shown){shown=idx;if(idx>=0&&cur===1){const c=cards[idx];agS.scrollTo({top:Math.max(0,c.offsetTop-agS.clientHeight*.35),behavior:'smooth'})}}
- goB.innerHTML=mode==='live'?'':(run?PAUSE+'وەستاندن':PLAY+(m>0&&m<TOTAL?'بەردەوامبوون':'دەستپێکردن'));
- goB.style.display=mode==='live'?'none':'';
+const $=id=>document.getElementById(id), agS=$('agScroll');
+const clk=ms=>{const d=new Date(ms+3*3600000);let h=d.getUTCHours()%12||12;return K(h+':'+String(d.getUTCMinutes()).padStart(2,'0'))};
+const mmss=ms=>{ms=Math.max(0,ms);const t=Math.ceil(ms/1000),m=Math.floor(t/60),x=t%60;return K(m+':'+String(x).padStart(2,'0'))};
+let S=null,conn=false,shown=-2;
+const cum=d=>{const c=[0];d.forEach(x=>c.push(c[c.length-1]+x*MIN));return c};
+const elapsed=s=>s.st==='run'?s.base+(Date.now()-s.at):s.base;
+function view(){
+ // live state from the admin if we have it, otherwise the planned schedule
+ let s=S;
+ if(!s||!Array.isArray(s.d)){const e=Date.now()-START;s=e<0?{st:'idle',base:0,at:0,d:DEF}:{st:'run',base:0,at:START,d:DEF}}
+ const d=s.d.map(Number),c=cum(d),T=c[c.length-1],E=elapsed(s);
+ let idx=-1;if(s.st!=='idle'&&E<T)for(let i=0;i<d.length;i++)if(E>=c[i]&&E<c[i+1]){idx=i;break}
+ const done=s.st!=='idle'&&E>=T, t0=s.st==='idle'?(S?Date.now():START):Date.now()-E;
+ cards.forEach((el,i)=>{el.classList.toggle('now',i===idx);el.classList.toggle('done',done||(idx>i));
+  el.querySelector('.t').textContent=clk(t0+c[i])+' تا '+(i===d.length-1?'کۆتایی':clk(t0+c[i+1]));
+  if(i===idx){const p=(E-c[i])/(d[i]*MIN);el.querySelector('.bar2').style.transform=`scaleX(${Math.min(1,p)})`;
+   el.querySelector('.left').textContent=K(Math.max(1,Math.ceil((c[i+1]-E)/MIN)))+' خولەک ماوە'}});
+ const lv=$('live');lv.classList.toggle('on',!!S&&conn);$('liveT').textContent=S&&conn?'ڕاستەوخۆ':'خشتەی پلان';
+ if(done){$('stat').textContent='دیبەیتەکە کۆتایی هات';$('clock').textContent='✓';$('lbl').textContent='سوپاس بۆ بەشداریتان';$('pfill').style.width='100%'}
+ else if(idx<0){$('stat').textContent='دیبەیتەکە هێشتا دەستی پێنەکردووە';$('clock').textContent=clk(t0);$('lbl').textContent='کاتی دەستپێکردن';$('pfill').style.width='0'}
+ else{const rem=c[idx+1]-E;$('stat').textContent=(s.st==='pause'?'وەستێنراوە: ':'ئێستا: ')+A[idx][1];$('clock').textContent=mmss(rem);
+  $('lbl').textContent='ماوە بۆ کۆتایی ئەم قۆناغە';$('pfill').style.width=(100*E/T).toFixed(2)+'%'}
+ if(idx!==shown){shown=idx;if(idx>=0&&cur===1){const el=cards[idx];agS.scrollTo({top:Math.max(0,el.offsetTop-agS.clientHeight*.35),behavior:'smooth'})}}
 }
-function tick(t){if(mode==='demo'&&run){if(last)m+=(t-last)/1000*MPS;last=t;if(m>=TOTAL){m=TOTAL;run=false}}
- else if(mode==='live'){m=(Date.now()-START)/60000}
- render();requestAnimationFrame(tick)}
-goB.onclick=()=>{if(m>=TOTAL)m=0;run=!run;last=0;render()};
-document.getElementById('rs').onclick=()=>{run=false;m=0;last=0;mode==='live'||render()};
-const mD=document.getElementById('mDemo'),mL=document.getElementById('mLive');
-const setMode=x=>{mode=x;run=false;last=0;m=0;mD.setAttribute('aria-pressed',x==='demo');mL.setAttribute('aria-pressed',x==='live');document.getElementById('rs').style.display=x==='live'?'none':''};
-mD.onclick=()=>setMode('demo');mL.onclick=()=>setMode('live');
-requestAnimationFrame(tick);
+function apply(path,data){
+ if(path==='/'){S=data;return}
+ S=S||{};const k=path.split('/').filter(Boolean);let o=S;for(let i=0;i<k.length-1;i++){o[k[i]]=o[k[i]]||{};o=o[k[i]]}
+ if(data===null)delete o[k[k.length-1]];else o[k[k.length-1]]=data;
+}
+if(FB.startsWith('https://')){try{
+ const es=new EventSource(FB+'/live/s.json');
+ es.addEventListener('put',e=>{const m=JSON.parse(e.data);apply(m.path,m.data);conn=true;view()});
+ es.addEventListener('patch',e=>{const m=JSON.parse(e.data);for(const k in m.data)apply((m.path==='/'?'':m.path)+'/'+k,m.data[k]);conn=true;view()});
+ es.onopen=()=>{conn=true};es.onerror=()=>{conn=false;view()};
+}catch(e){}}
+view();setInterval(view,1000);
 
 /* rules */
 const M=[["١","دەنگدانی سەرەتا","دەنگدانێکی نهێنی سەرەتاییە (هاوڕام، هاوڕا نیم، بێ بڕیارم) لەسەر بابەتی دانیشتنەکە لە کاتی هاتنە ژوورەوەی ئامادەبووان. ئەمە کاریگەریی ڕاستەقینەی دانیشتنەکە تا کۆتایی دەپێوێت."],
