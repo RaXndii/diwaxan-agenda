@@ -335,7 +335,7 @@ function view(){
  if(!s||!Array.isArray(s.d)){const e=Date.now()-START;s=e<0?{st:'idle',base:0,at:0,d:DEF}:{st:'run',base:0,at:START,d:DEF}}
  const d=s.d.map(Number),c=cum(d),T=c[c.length-1],E=elapsed(s);
  let idx=-1;if(s.st!=='idle'&&E<T)for(let i=0;i<d.length;i++)if(E>=c[i]&&E<c[i+1]){idx=i;break}
- const done=s.st!=='idle'&&E>=T, t0=s.st==='idle'?(S?Date.now():START):Date.now()-E;
+ const done=s.st!=='idle'&&E>=T, t0=START; // the schedule is always anchored at 2:00 pm; staff only stretch or shrink stages
  cards.forEach((el,i)=>{el.classList.toggle('now',i===idx);el.classList.toggle('done',done||(idx>i));
   el.querySelector('.t').textContent=clk(t0+c[i])+' تا '+(i===d.length-1?'کۆتایی':clk(t0+c[i+1]));
   if(i===idx){const p=(E-c[i])/(d[i]*MIN);el.querySelector('.bar2').style.transform=`scaleX(${Math.min(1,p)})`;

@@ -56,7 +56,7 @@ label{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
 .st.brk .n{background:#FFE07A}
 .st b{font-weight:800;font-size:15.5px;display:block}.st small{font-size:12.5px;opacity:.75}
 .st .go{font-size:12.5px;font-weight:700;opacity:.7;white-space:nowrap}
-.st:hover{background:rgba(255,255,255,.5)}
+
 .st.now{background:var(--navg);color:#fff;box-shadow:0 0 14px rgba(70,140,255,.3)}.st.now .n{background:var(--y);color:var(--n)}
 .st.done{opacity:.5}
 .sec{font-weight:800;font-size:16px;margin:4px 4px 10px}
@@ -88,15 +88,15 @@ label{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
    <div class="pbar"><i id="pfill"></i></div>
    <button class="btn yb main" id="go"></button>
    <div class="grid">
-    <button class="btn gb" id="prev"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12L18 6v12z" transform="matrix(-1 0 0 1 24 0)"/></svg>قۆناغی پێشوو</button>
-    <button class="btn gb" id="next">قۆناغی دواتر<svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12L18 6v12z"/></svg></button>
-    <button class="btn gb" id="minus">− ٥ خولەک</button>
+    <button class="btn gb" id="plus1">+ ١ خولەک</button>
+    <button class="btn gb" id="minus1">− ١ خولەک</button>
     <button class="btn gb" id="plus">+ ٥ خولەک</button>
+    <button class="btn gb" id="minus">− ٥ خولەک</button>
    </div>
    <p class="msg" id="msg"></p>
   </section>
   <section class="glass">
-   <h2 class="sec">قۆناغەکان <span style="font-weight:500;font-size:13px;opacity:.7">دەست لە قۆناغێک بدە بۆ چوونە سەری</span></h2>
+   <h2 class="sec">قۆناغەکان <span style="font-weight:500;font-size:13px;opacity:.7">دەستپێکردن هەمیشە کاتژمێر ٢:٠٠ ـە</span></h2>
    <div id="stages"></div>
    <button class="danger" id="reset">سەرلەنوێ دەستپێکردنەوە</button>
   </section>
@@ -114,6 +114,7 @@ const DEF=[10,30,15,20,15,30,10,10],MIN=60000;
 const fresh=()=>({st:'idle',base:0,at:0,d:DEF.slice()});
 const cum=d=>{const c=[0];d.forEach(x=>c.push(c[c.length-1]+x*MIN));return c};
 const elapsed=s=>s.st==='run'?s.base+(Date.now()-s.at):s.base;
+const clk=m=>{const t=14*60+m,h=Math.floor(t/60)%12||12;return K(h+':'+String(t%60).padStart(2,'0'))};
 const mmss=ms=>{ms=Math.max(0,ms);const t=Math.ceil(ms/1000),m=Math.floor(t/60),x=t%60;return K(m+':'+String(x).padStart(2,'0'))};
 let S=null,conn=false,KEY=null,busy=false;
 try{KEY=localStorage.getItem('dwx-admin')}catch(e){}
@@ -134,16 +135,15 @@ async function act(fn,note){
 $('go').onclick=()=>act(s=>{const T=cum(s.d).at(-1);
  if(s.st==='run'){s.base=elapsed(s);s.st='pause'}
  else{if(s.base>=T)s.base=0;s.st='run';s.at=Date.now()}});
-$('next').onclick=()=>act(s=>{const c=cum(s.d),i=stageOf(s);s.base=c[Math.min(i+1,s.d.length)];s.at=Date.now();if(s.st==='idle')s.st='pause'});
-$('prev').onclick=()=>act(s=>{const c=cum(s.d),E=elapsed(s);let i=Math.min(stageOf(s),s.d.length-1);if(E-c[i]<20000&&i>0)i--;s.base=c[i];s.at=Date.now();if(s.st==='idle')s.st='pause'});
 $('plus').onclick=()=>act(s=>{const i=Math.min(stageOf(s),s.d.length-1);s.base=elapsed(s);s.at=Date.now();s.d[i]+=5},'٥ خولەک زیادکرا');
 $('minus').onclick=()=>act(s=>{const i=Math.min(stageOf(s),s.d.length-1);s.base=elapsed(s);s.at=Date.now();s.d[i]=Math.max(1,s.d[i]-5)},'٥ خولەک کەمکرایەوە');
-$('stages').onclick=e=>{const b=e.target.closest('.st');if(!b)return;const i=+b.dataset.i;act(s=>{s.base=cum(s.d)[i];s.at=Date.now();if(s.st==='idle')s.st='pause'})};
+$('plus1').onclick=()=>act(s=>{const i=Math.min(stageOf(s),s.d.length-1);s.base=elapsed(s);s.at=Date.now();s.d[i]+=1},'١ خولەک زیادکرا');
+$('minus1').onclick=()=>act(s=>{const i=Math.min(stageOf(s),s.d.length-1);s.base=elapsed(s);s.at=Date.now();s.d[i]=Math.max(1,s.d[i]-1)},'١ خولەک کەمکرایەوە');
 let armT=0;$('reset').onclick=()=>{const b=$('reset');
  if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='دڵنیایت؟ دووبارە دەست بدەرەوە';clearTimeout(armT);armT=setTimeout(()=>{b.classList.remove('arm');b.textContent='سەرلەنوێ دەستپێکردنەوە'},4000);return}
  clearTimeout(armT);b.classList.remove('arm');b.textContent='سەرلەنوێ دەستپێکردنەوە';act(s=>Object.assign(s,fresh()),'هەموو شتێک گەڕایەوە بۆ سەرەتا')};
 $('logout').onclick=()=>{KEY=null;try{localStorage.removeItem('dwx-admin')}catch(e){}show()};
-$('stages').innerHTML=A.map((a,i)=>`<button class="st ${a[2]||''}" data-i="${i}"><span class="n">${a[0]}</span><span><b>${a[1]}</b><small></small></span><span class="go">بڕۆ سەری</span></button>`).join('');
+$('stages').innerHTML=A.map((a,i)=>`<div class="st ${a[2]||''}"><span class="n">${a[0]}</span><span><b>${a[1]}</b><small></small></span><span class="go"></span></div>`).join('');
 const stEls=[...$('stages').children];
 function render(){
  const s=cur(),c=cum(s.d),T=c.at(-1),E=elapsed(s),i=stageOf(s),done=s.st!=='idle'&&E>=T;
@@ -152,7 +152,7 @@ function render(){
  if(done){$('stat').textContent='دیبەیتەکە کۆتایی هات';$('clock').textContent='✓';$('lbl').textContent='هەموو قۆناغەکان تەواو بوون';$('pfill').style.width='100%'}
  else{$('stat').textContent=(s.st==='idle'?'ئامادەیە: ':s.st==='pause'?'وەستێنراوە: ':'ئێستا: ')+A[i][1];
   $('clock').textContent=mmss(c[i+1]-E);$('lbl').textContent=s.st==='idle'?'ماوەی قۆناغی یەکەم':'ماوە بۆ کۆتایی ئەم قۆناغە';$('pfill').style.width=(100*E/T).toFixed(2)+'%'}
- stEls.forEach((el,k)=>{el.classList.toggle('now',k===i&&!done&&s.st!=='idle');el.classList.toggle('done',k<i||done);el.querySelector('small').textContent=K(s.d[k])+' خولەک'});
+ stEls.forEach((el,k)=>{el.classList.toggle('now',k===i&&!done&&s.st!=='idle');el.classList.toggle('done',k<i||done);el.querySelector('small').textContent=K(s.d[k])+' خولەک';const a0=c[k]/MIN,a1=c[k+1]/MIN;el.querySelector('.go').textContent=clk(a0)+' تا '+(k===s.d.length-1?'کۆتایی':clk(a1))});
 }
 function apply(path,data){if(path==='/'){S=data;return}S=S||{};const k=path.split('/').filter(Boolean);let o=S;for(let i=0;i<k.length-1;i++){o[k[i]]=o[k[i]]||{};o=o[k[i]]}if(data===null)delete o[k.at(-1)];else o[k.at(-1)]=data}
 function show(){$('login').hidden=!!KEY;$('panel').hidden=!KEY;render()}
