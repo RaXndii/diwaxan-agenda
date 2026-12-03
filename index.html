@@ -77,6 +77,11 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .row2{display:flex;align-items:flex-end;gap:12px;margin-top:8px}
 .clock{font-weight:900;font-size:clamp(40px,11vw,60px);color:var(--y);line-height:1;letter-spacing:.5px;direction:ltr;unicode-bidi:isolate}
 .lbl{font-size:12.5px;color:#c9d3f5;padding-bottom:6px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.cd[hidden]{display:none}
+.cd div{display:flex;flex-direction:column;align-items:center;padding:8px 4px 6px;border-radius:14px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(110,170,255,.35)}
+.cd b{font-weight:900;font-size:clamp(26px,8vw,40px);color:var(--y);line-height:1.1}
+.cd span{font-size:12px;color:#c9d3f5;font-weight:600}
+.row2[hidden]{display:none}
 .pbar{margin-top:12px;height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
 .pbar i{display:block;height:100%;width:0;background:linear-gradient(270deg,#5FA5FF,var(--y));border-radius:3px;margin-right:0;margin-left:auto;transition:width .8s linear}
 .adm{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:12.5px;font-weight:600;color:var(--n);opacity:.65;text-decoration:none;min-height:36px}
@@ -245,6 +250,7 @@ document.getElementById('gpin').onsubmit=async e=>{e.preventDefault();const er=d
  <div class="ctl" aria-live="polite">
   <div class="row"><span class="live" id="live"><i></i><span id="liveT">خشتەی پلان</span></span><span class="stat" id="stat">دیبەیتەکە هێشتا دەستی پێنەکردووە</span></div>
   <div class="row2"><div class="clock" id="clock">٢:٠٠</div><div class="lbl" id="lbl">کاتی دەستپێکردن</div></div>
+  <div class="cd" id="cd" hidden><div><b id="cdD">٠</b><span>ڕۆژ</span></div><div><b id="cdH">٠٠</b><span>کاتژمێر</span></div><div><b id="cdM">٠٠</b><span>خولەک</span></div><div><b id="cdS">٠٠</b><span>چرکە</span></div></div>
   <div class="pbar"><i id="pfill"></i></div>
  </div>
  <div class="list" id="list"></div>
@@ -331,8 +337,12 @@ const cum=d=>{const c=[0];d.forEach(x=>c.push(c[c.length-1]+x*MIN));return c};
 const elapsed=s=>s.st==='run'?s.base+(Date.now()-s.at):s.base;
 function view(){
  // live state from the admin if we have it, otherwise the planned schedule
- let s=S;
- if(!s||!Array.isArray(s.d)){const e=Date.now()-START;s=e<0?{st:'idle',base:0,at:0,d:DEF}:{st:'run',base:0,at:START,d:DEF}}
+ let s=S&&Array.isArray(S.d)?S:{st:'idle',base:0,at:0,d:DEF};
+ // 'idle' means "follow the clock": count down to 2:00 pm on 5 Dec, then run by itself from 2:00 until staff change something
+ if(s.st==='idle'&&Date.now()>=START)s=Object.assign({},s,{st:'run',base:0,at:START});
+ const pre=s.st==='idle';$('cd').hidden=!pre;document.querySelector('.ctl .row2').hidden=pre;
+ if(pre){const r=Math.max(0,START-Date.now()),P=n=>K(String(n).padStart(2,'0'));
+  $('cdD').textContent=K(Math.floor(r/864e5));$('cdH').textContent=P(Math.floor(r/36e5)%24);$('cdM').textContent=P(Math.floor(r/6e4)%60);$('cdS').textContent=P(Math.floor(r/1e3)%60)}
  const d=s.d.map(Number),c=cum(d),T=c[c.length-1],E=elapsed(s);
  let idx=-1;if(s.st!=='idle'&&E<T)for(let i=0;i<d.length;i++)if(E>=c[i]&&E<c[i+1]){idx=i;break}
  const done=s.st!=='idle'&&E>=T, t0=START; // the schedule is always anchored at 2:00 pm; staff only stretch or shrink stages
@@ -342,7 +352,7 @@ function view(){
    el.querySelector('.left').textContent=K(Math.max(1,Math.ceil((c[i+1]-E)/MIN)))+' خولەک ماوە'}});
  const lv=$('live');lv.classList.toggle('on',!!S&&conn);$('liveT').textContent=S&&conn?'ڕاستەوخۆ':'خشتەی پلان';
  if(done){$('stat').textContent='دیبەیتەکە کۆتایی هات';$('clock').textContent='✓';$('lbl').textContent='سوپاس بۆ بەشداریتان';$('pfill').style.width='100%'}
- else if(idx<0){$('stat').textContent='دیبەیتەکە هێشتا دەستی پێنەکردووە';$('clock').textContent=clk(t0);$('lbl').textContent='کاتی دەستپێکردن';$('pfill').style.width='0'}
+ else if(idx<0){$('stat').textContent='ماوە بۆ دەستپێکردنی دیبەیت · شەممە ٥ی ١٢، کاتژمێر ٢:٠٠';$('clock').textContent=clk(t0);$('lbl').textContent='کاتی دەستپێکردن';$('pfill').style.width='0'}
  else{const rem=c[idx+1]-E;$('stat').textContent=(s.st==='pause'?'وەستێنراوە: ':'ئێستا: ')+A[idx][1];$('clock').textContent=mmss(rem);
   $('lbl').textContent='ماوە بۆ کۆتایی ئەم قۆناغە';$('pfill').style.width=(100*E/T).toFixed(2)+'%'}
  if(idx!==shown){shown=idx;if(idx>=0&&cur===1){const el=cards[idx];agS.scrollTo({top:Math.max(0,el.offsetTop-agS.clientHeight*.35),behavior:'smooth'})}}

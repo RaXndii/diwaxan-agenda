@@ -43,6 +43,10 @@ label{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
 .stat{flex:1;font-size:15px;font-weight:700}
 .clock{font-weight:900;font-size:clamp(56px,17vw,84px);color:var(--y);line-height:1;margin-top:10px;direction:ltr;unicode-bidi:isolate;text-align:right}
 .lbl{font-size:13px;color:#c9d3f5;margin-top:4px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.cd[hidden]{display:none}
+.cd div{display:flex;flex-direction:column;align-items:center;padding:10px 4px 8px;border-radius:14px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(110,170,255,.35)}
+.cd b{font-weight:900;font-size:clamp(28px,9vw,44px);color:var(--y);line-height:1.1}
+.cd span{font-size:12px;color:#c9d3f5;font-weight:600}
 .pbar{margin-top:14px;height:7px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
 .pbar i{display:block;height:100%;width:0;margin-left:auto;background:linear-gradient(270deg,#5FA5FF,var(--y));transition:width .8s linear}
 .main{width:100%;margin-top:16px;min-height:62px;font-size:19px}
@@ -60,6 +64,7 @@ label{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
 .st.now{background:var(--navg);color:#fff;box-shadow:0 0 14px rgba(70,140,255,.3)}.st.now .n{background:var(--y);color:var(--n)}
 .st.done{opacity:.5}
 .sec{font-weight:800;font-size:16px;margin:4px 4px 10px}
+.wide{grid-column:span 2}
 .rb{background:rgba(255,120,120,.12);color:#FFB4B4;box-shadow:inset 0 0 0 1px rgba(255,140,140,.45)}
 .rb.arm{background:#C0392B;color:#fff;box-shadow:0 0 14px rgba(255,90,90,.45)}
 .btn:disabled{opacity:.35;cursor:default}
@@ -86,6 +91,7 @@ label{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
    <div class="row"><span class="live" id="live"><i></i><span id="liveT">پەیوەندی نییە</span></span><span class="stat" id="stat">ئامادەیە بۆ دەستپێکردن</span></div>
    <div class="clock" id="clock">١٠:٠٠</div>
    <div class="lbl" id="lbl">ماوەی قۆناغی یەکەم</div>
+   <div class="cd" id="cd" hidden><div><b id="cdD">٠</b><span>ڕۆژ</span></div><div><b id="cdH">٠٠</b><span>کاتژمێر</span></div><div><b id="cdM">٠٠</b><span>خولەک</span></div><div><b id="cdS">٠٠</b><span>چرکە</span></div></div>
    <div class="pbar"><i id="pfill"></i></div>
    <button class="btn yb main" id="go"></button>
    <div class="grid">
@@ -94,7 +100,8 @@ label{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
     <button class="btn gb" id="plus">+ ٥ خولەک</button>
     <button class="btn gb" id="minus">− ٥ خولەک</button>
     <button class="btn gb" id="prev"><svg viewBox="0 0 24 24"><path d="M18 6h-2v12h2zM14.5 12L6 6v12z"/></svg>قۆناغی پێشوو</button>
-    <button class="btn rb" id="reset"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>سەرلەنوێ</button>
+    <button class="btn gb" id="next">قۆناغی دواتر<svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12L18 6v12z"/></svg></button>
+    <button class="btn rb wide" id="reset"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>سەرلەنوێ</button>
    </div>
    <p class="msg" id="msg"></p>
   </section>
@@ -113,6 +120,7 @@ const $=id=>document.getElementById(id);
 const cup='<svg viewBox="0 0 40 40"><path d="M12 7h16M13 7c0 5 4 7 4 11s-4 6-4 11h14c0-5-4-7-4-11s4-6 4-11"/><path d="M15 24h10"/><ellipse cx="20" cy="31" rx="13" ry="3"/></svg>';
 const A=[["١","دەنگدانی سەرەتا"],["٢","دیبەیتی تیۆری"],[cup,"پشوودان","brk"],["٣","زەرفی داخراو"],["٤","دابەشبوونە گەورەکە"],["٥","گۆڕەپانەکە"],["٦","قۆناغی پرسیاری خێرا"],["٧","گۆڕانی بیرکردنەوە"]];
 const DEF=[10,30,15,20,15,30,10,10],MIN=60000;
+const START=Date.UTC(2026,11,5,11,0,0); // Sat 5 Dec 2026, 2:00 pm Erbil
 const fresh=()=>({st:'idle',base:0,at:0,d:DEF.slice()});
 const cum=d=>{const c=[0];d.forEach(x=>c.push(c[c.length-1]+x*MIN));return c};
 const elapsed=s=>s.st==='run'?s.base+(Date.now()-s.at):s.base;
@@ -126,7 +134,7 @@ async function put(s,key=KEY){
  const r=await fetch(FB+'/live.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({k:key,s})});
  if(!r.ok)throw new Error(r.status);S=s;render();
 }
-function cur(){const s=S&&Array.isArray(S.d)?S:fresh();return {st:s.st,base:+s.base||0,at:+s.at||0,d:s.d.map(Number)}}
+function cur(){const s=S&&Array.isArray(S.d)?S:fresh();const o={st:s.st,base:+s.base||0,at:+s.at||0,d:s.d.map(Number)};if(o.st==='idle'&&Date.now()>=START){o.st='run';o.base=0;o.at=START}return o}
 function stageOf(s){const c=cum(s.d),E=elapsed(s);for(let i=0;i<s.d.length;i++)if(E<c[i+1])return i;return s.d.length}
 async function act(fn,note){
  if(busy)return;busy=true;$('msg').textContent='';
@@ -139,6 +147,7 @@ $('go').onclick=()=>act(s=>{const T=cum(s.d).at(-1);
  else{if(s.base>=T)s.base=0;s.st='run';s.at=Date.now()}});
 $('plus').onclick=()=>act(s=>{const i=Math.min(stageOf(s),s.d.length-1);s.base=elapsed(s);s.at=Date.now();s.d[i]+=5},'٥ خولەک زیادکرا');
 $('minus').onclick=()=>act(s=>{const i=Math.min(stageOf(s),s.d.length-1);s.base=elapsed(s);s.at=Date.now();s.d[i]=Math.max(1,s.d[i]-5)},'٥ خولەک کەمکرایەوە');
+$('next').onclick=()=>act(s=>{const c=cum(s.d),i=stageOf(s);s.base=c[Math.min(i+1,s.d.length)];s.at=Date.now();if(s.st==='idle')s.st='pause'},'چوو بۆ قۆناغی دواتر');
 $('prev').onclick=()=>act(s=>{const c=cum(s.d),i=stageOf(s);const j=Math.max(0,Math.min(i,s.d.length)-1);s.base=c[j];s.at=Date.now();if(s.st==='idle')s.st='pause'},'گەڕایەوە بۆ قۆناغی پێشوو');
 $('plus1').onclick=()=>act(s=>{const i=Math.min(stageOf(s),s.d.length-1);s.base=elapsed(s);s.at=Date.now();s.d[i]+=1},'١ خولەک زیادکرا');
 $('minus1').onclick=()=>act(s=>{const i=Math.min(stageOf(s),s.d.length-1);s.base=elapsed(s);s.at=Date.now();s.d[i]=Math.max(1,s.d[i]-1)},'١ خولەک کەمکرایەوە');
@@ -151,11 +160,13 @@ const stEls=[...$('stages').children];
 function render(){
  const s=cur(),c=cum(s.d),T=c.at(-1),E=elapsed(s),i=stageOf(s),done=s.st!=='idle'&&E>=T;
  $('live').classList.toggle('on',conn);$('liveT').textContent=conn?'ڕاستەوخۆ':'پەیوەندی نییە';
- $('prev').disabled=s.st==='idle'||(i===0&&E<1000);
- $('go').innerHTML=s.st==='run'?PAUSE+'وەستاندن':PLAY+(done?'دووبارە دەستپێکردن':s.st==='pause'?'بەردەوامبوون':'دەستپێکردنی دیبەیت');
+ $('prev').disabled=s.st==='idle'||(i===0&&E<1000);$('next').disabled=s.st==='idle'||done;
+ const pre=s.st==='idle';$('cd').hidden=!pre;$('clock').hidden=pre;
+ if(pre){const r=Math.max(0,START-Date.now()),P=n=>K(String(n).padStart(2,'0'));$('cdD').textContent=K(Math.floor(r/864e5));$('cdH').textContent=P(Math.floor(r/36e5)%24);$('cdM').textContent=P(Math.floor(r/6e4)%60);$('cdS').textContent=P(Math.floor(r/1e3)%60)}
+ $('go').innerHTML=s.st==='run'?PAUSE+'وەستاندن':PLAY+(done?'دووبارە دەستپێکردن':s.st==='pause'?'بەردەوامبوون':'ئێستا دەستپێبکە (پێش کاتی خۆی)');
  if(done){$('stat').textContent='دیبەیتەکە کۆتایی هات';$('clock').textContent='✓';$('lbl').textContent='هەموو قۆناغەکان تەواو بوون';$('pfill').style.width='100%'}
- else{$('stat').textContent=(s.st==='idle'?'ئامادەیە: ':s.st==='pause'?'وەستێنراوە: ':'ئێستا: ')+A[i][1];
-  $('clock').textContent=mmss(c[i+1]-E);$('lbl').textContent=s.st==='idle'?'ماوەی قۆناغی یەکەم':'ماوە بۆ کۆتایی ئەم قۆناغە';$('pfill').style.width=(100*E/T).toFixed(2)+'%'}
+ else{$('stat').textContent=pre?'ماوە بۆ دەستپێکردنی دیبەیت':(s.st==='pause'?'وەستێنراوە: ':'ئێستا: ')+A[i][1];
+  $('clock').textContent=mmss(c[i+1]-E);$('lbl').textContent=s.st==='idle'?'شەممە ٥ی ١٢، کاتژمێر ٢:٠٠ خۆی دەست پێدەکات':'ماوە بۆ کۆتایی ئەم قۆناغە';$('pfill').style.width=(100*E/T).toFixed(2)+'%'}
  stEls.forEach((el,k)=>{el.classList.toggle('now',k===i&&!done&&s.st!=='idle');el.classList.toggle('done',k<i||done);el.querySelector('small').textContent=K(s.d[k])+' خولەک';const a0=c[k]/MIN,a1=c[k+1]/MIN;el.querySelector('.go').textContent=clk(a0)+' تا '+(k===s.d.length-1?'کۆتایی':clk(a1))});
 }
 function apply(path,data){if(path==='/'){S=data;return}S=S||{};const k=path.split('/').filter(Boolean);let o=S;for(let i=0;i<k.length-1;i++){o[k[i]]=o[k[i]]||{};o=o[k[i]]}if(data===null)delete o[k.at(-1)];else o[k.at(-1)]=data}
